@@ -1,0 +1,136 @@
+import TfgLean.Basic
+import TfgLean.Linear
+
+namespace CodingTheory
+
+variable {𝔽 : Type*} [Field 𝔽] [Fintype 𝔽] [DecidableEq 𝔽]
+variable {n : ℕ}
+
+
+/- Theorem 2.1.1 Bq (n, d) ≤ Aq (n, d) and
+  Bq (n, d) is a nonnegative integer power of q-/
+/-- Teorema 2.1.1: el máximo de los códigos lineales no supera
+    el máximo de los códigos generales. -/
+theorem Bq_le_Aq (d : ℕ) :
+    Bq (𝔽 := 𝔽) (n := n) d ≤ Aq (𝔽 := 𝔽) (n := n) d := by
+  sorry
+
+/-- Teorema 2.1.1: Bq(n,d) es una potencia de q. -/
+theorem Bq_is_power_of_q (d : ℕ) :
+    ∃ k : ℕ, Bq (𝔽 := 𝔽) (n := n) d = Fintype.card 𝔽 ^ k := by
+  sorry
+
+
+
+/- Theorem 2.1.2 Let d > 1. Then:
+(i) Aq (n, d) ≤ Aq (n − 1, d − 1) and Bq (n, d) ≤ Bq (n − 1, d − 1), and
+(ii) if d is even, A2(n, d) = A2(n − 1, d − 1) and
+      B2(n, d) = B2(n − 1, d − 1).
+Furthermore:
+(iii) if d is even and M = A2(n, d), then there exists a binary
+      (n, M, d) code such that all codewords have even weight and
+      the distance between all pairs of codewords is also even. -/
+
+/- Theorem 2.1.2 (i) -/
+/-- Aq(n,d) ≤ Aq(n-1,d-1), para d > 1. -/
+theorem Aq_nd_le_Aq_n1d1 (d : ℕ) (hd : 1 < d) (hn : 0 < n) :
+    Aq (𝔽 := 𝔽) (n := n) d ≤ Aq (𝔽 := 𝔽) (n := n - 1) (d - 1) := by
+  sorry
+
+/-- Bq(n,d) ≤ Bq(n-1,d-1), para d > 1. -/
+theorem Bq_nd_le_Bq_n1d1 (d : ℕ) (hd : 1 < d) (hn : 0 < n) :
+    Bq (𝔽 := 𝔽) (n := n) d ≤ Bq (𝔽 := 𝔽) (n := n - 1) (d - 1) := by
+  sorry
+
+/-- Theorem 2.1.2 (ii): if d is even, A2(n, d) = A2(n − 1, d − 1) -/
+theorem A2_nd_eq_A2_n1d1 (d : ℕ)
+    (hd : Even d) (hd1 : 1 < d) (hn : 0 < n) :
+    Aq (𝔽 := ZMod 2) (n := n) d =
+    Aq (𝔽 := ZMod 2) (n := n - 1) (d - 1) := by
+  sorry
+
+/-- Theorem 2.1.2 (ii): if d is even, B2(n, d) = B2(n − 1, d − 1) -/
+theorem B2_nd_eq_B2_n1d1 (d : ℕ)
+    (hd : Even d) (hd1 : 1 < d) (hn : 0 < n) :
+    Bq (𝔽 := ZMod 2) (n := n) d =
+    Bq (𝔽 := ZMod 2) (n := n - 1) (d - 1) := by
+  sorry
+
+/-- Theorem 2.1.2 (iii): if d is even and M = A2(n, d)
+    exists a binary (n, M, d) weight and distance even.-/
+theorem exists_even_binary_code (d : ℕ)
+    (hd : Even d) (hd1 : 1 < d) (hdn : d ≤ n) :
+    ∃ C : Code (ZMod 2) n,
+      C.card = Aq (𝔽 := ZMod 2) (n := n) d ∧
+      HasDistanceAtLeast C d ∧
+      HasEvenWeight C ∧
+      HasEvenDistances C := by
+  sorry
+
+
+
+/- Theorem 2.1.5 Aq (n, n) = Bq (n, n) = q -/
+theorem Aq_nn_eq_Bq_nn_eq_q :
+    Aq (𝔽 := 𝔽) (n := n) n = Fintype.card 𝔽 ∧
+    Bq (𝔽 := 𝔽) (n := n) n = Fintype.card 𝔽 := by
+  sorry
+
+
+
+/- Theorem 2.1.6:
+  Aq (n, d) ≤ q * Aq (n − 1, d) and Bq (n, d) ≤ q * Bq (n − 1, d).-/
+
+/-- Aq(n,d) ≤ q * Aq(n-1,d). -/
+theorem Aq_nd_le_q_mul_Aq_n1d (d : ℕ) (hn : 0 < n) :
+    Aq (𝔽 := 𝔽) (n := n) d ≤
+    Fintype.card 𝔽 * Aq (𝔽 := 𝔽) (n := n - 1) d := by
+  sorry
+
+/-- Bq(n,d) ≤ q * Bq(n-1,d). -/
+theorem Bq_nd_le_q_mul_Bq_n1d (d : ℕ) (hn : 0 < n) :
+    Bq (𝔽 := 𝔽) (n := n) d ≤
+    Fintype.card 𝔽 * Bq (𝔽 := 𝔽) (n := n - 1) d := by
+  sorry
+
+
+
+/- Theorem 2.4.1 (Singleton Bound) For d ≤ n,
+  Aq (n, d) ≤ q n−d+1.
+  Furthermore if an [n, k, d] linear code over Fq exists,
+  then k ≤ n − d + 1. -/
+ /-theorem Singleton_Bound (d : ℕ) (hn : d ≤ n)-/
+
+/-- Theorem 2.4.1: Singleton Bound Aq. -/
+theorem Singleton_Aq (d : ℕ) (hd : d ≤ n) :
+    Aq (𝔽 := 𝔽) (n := n) d ≤ Fintype.card 𝔽 ^ (n - d + 1) := by
+  sorry
+
+/-- Singleton Bound Bq -/
+theorem Singleton_Bq (d : ℕ) (hd : d ≤ n) :
+    Bq (𝔽 := 𝔽) (n := n) d ≤
+    Fintype.card 𝔽 ^ (n - d + 1) := by
+  calc
+    Bq (𝔽 := 𝔽) (n := n) d ≤
+        Aq (𝔽 := 𝔽) (n := n) d := by
+          exact Bq_le_Aq (𝔽 := 𝔽) (n := n) d
+    _ ≤ Fintype.card 𝔽 ^ (n - d + 1) := by
+          exact Singleton_Aq (𝔽 := 𝔽) (n := n) d hd
+
+/-- Singleton Bound: d < n -/
+theorem Singleton_dimension (d k : ℕ) (hd : d ≤ n)
+    (hcode : Bq (𝔽 := 𝔽) (n := n) d = Fintype.card 𝔽 ^ k) :
+    k ≤ n - d + 1 := by
+  sorry
+
+/-
+  Proof: The second statement follows from the first
+  by Theorem 2.1.1. Recall that Aq (n, n) = q
+  by Theorem 2.1.5 yielding the bound when d = n.
+  Now assume that d < n.
+  By Theorem 2.1.6 Aq (n, d) ≤ q Aq (n − 1, d).
+  Inductively we have that Aq (n, d) ≤ q n−d Aq (d, d).
+  Since Aq (d, d) = q, Aq (n, d) ≤ q n−d+1. -/
+
+
+
+end CodingTheory
