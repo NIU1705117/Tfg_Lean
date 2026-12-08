@@ -91,11 +91,18 @@ lemma Aq_nonnegative (d : ℕ) :
 
 
 /- Aq(n,d) <= q^n-/
-/-- El número máximo de palabras no puede superar
-    el número total de palabras de longitud n. -/
+/-- El máximo número de palabras de un código no puede superar
+    el número total de palabras posibles de longitud n. -/
 theorem Aq_le_q_pow_n (d : ℕ) :
     Aq (𝔽 := 𝔽) (n := n) d ≤ Fintype.card 𝔽 ^ n := by
-  sorry
+  unfold Aq
+  apply Finset.sup_le
+  intro C hC
+  calc
+    C.card ≤ (Finset.univ : Finset (Word 𝔽 n)).card := by
+      exact Finset.card_le_card (Finset.subset_univ C)
+    _ = Fintype.card 𝔽 ^ n := by
+      simp [Word]
 
 
 /-- Puncturing: borra la coordenada i de una palabra. -/
@@ -113,5 +120,26 @@ def subcodeAt (C : Code 𝔽 (n + 1)) (a : 𝔽) : Code 𝔽 (n + 1) :=
 
 /-- Subcódigo: C₁ ⊆ C₂. -/
 def IsSubcode (C₁ C₂ : Code 𝔽 n) : Prop := C₁ ⊆ C₂
+
+
+/-- Pes minim d'un codi: minim pes entre les paraules
+    diferent a zero. -/
+noncomputable def minimum_weight (C : Code 𝔽 n) : ℕ :=
+  sInf {w : ℕ | ∃ x ∈ C, x ≠ 0 ∧ hamming_weight x = w}
+
+/- Pes minim -/
+/-Theorem 1.4.2 If x, y ∈ Fn
+q , then d(x, y) = wt(x − y). If C is a linear code, the minimum
+distance d is the same as the minimum weight of the nonzero codewords of C.-/
+/-- La distancia de Hamming entre dos paraules es igual
+    al pes minim de la diferencia. -/
+lemma hamming_distance_eq_weight_sub (x y : Word 𝔽 n) :
+    hamming_distance x y = hamming_weight (x - y) := by
+  rw [hamming_distance_eq_card]
+  unfold hamming_weight
+  congr 1
+  ext i
+  simp [sub_ne_zero]
+
 
 end CodingTheory

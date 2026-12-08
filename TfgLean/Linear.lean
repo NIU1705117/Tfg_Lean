@@ -16,13 +16,20 @@ def parityExtendCode (C : Code 𝔽 n) : Code 𝔽 (n + 1) :=
 /-Subespai vectorial-/
 /-Codi lineal: sha de definir com espai vectorial,
 pero lean utilitza un englobe mas grande, estructura de modul-/
-/-- Un código lineal es un subespacio vectorial de 𝔽ⁿ.
-    Lo expresamos como cierre respecto a suma y producto escalar. -/
+/-- Un código es lineal si su conjunto de palabras
+    coincide con el conjunto subyacente de un Submodule. -/
 def IsLinearCode (C : Code 𝔽 n) : Prop :=
+  ∃ M : Submodule 𝔽 (Word 𝔽 n),
+    ∀ x, x ∈ C ↔ x ∈ M
+/-Utilitzar definicion de subespai vectorial o subconjunt,
+  utilitzarlo en modul-/
+
+/- Un código lineal es un subespacio vectorial de 𝔽ⁿ.
+    Lo expresamos como cierre respecto a suma y producto escalar. -/
+/-def IsLinearCode (C : Code 𝔽 n) : Prop :=
   (0 ∈ C) ∧
   (∀ x ∈ C, ∀ y ∈ C, x + y ∈ C) ∧
-  (∀ a : 𝔽, ∀ x ∈ C, a • x ∈ C)
-/-Utilitzar definicion de subespai vectorial o subconjunt, utilitzarlo en modul-/
+  (∀ a : 𝔽, ∀ x ∈ C, a • x ∈ C)-/
 
 /-- Un subcódigo lineal: un subcódigo que también es lineal. -/
 def IsLinearSubcode (C₁ C₂ : Code 𝔽 n) : Prop :=
@@ -49,11 +56,35 @@ lemma Bq_nonnegative (d : ℕ) :
   Nat.zero_le _
 
 
-  /-demostrar que la distancia minima es igual al pes minim (lineal)
-  definir pes minim al basic-/
-  /-Theorem 1.4.2 If x, y ∈ Fn
+/-demostrar que la distancia minima es igual al pes minim (lineal)
+definir pes minim al basic-/
+/-Theorem 1.4.2 If x, y ∈ Fn
 q , then d(x, y) = wt(x − y). If C is a linear code, the minimum
 distance d is the same as the minimum weight of the nonzero codewords of C.-/
+/-- Para un código lineal, la distancia mínima coincide
+    con el peso mínimo de sus palabras no nulas. -/
+theorem minimum_distance_eq_minimum_weight
+    (C : Code 𝔽 n) (hC : IsLinearCode C) :
+    minimum_distance C = minimum_weight C := by
+  classical
+  rcases hC with ⟨M, hM⟩
+
+  have hsets :
+      {d : ℕ | ∃ x ∈ C, ∃ y ∈ C,
+        x ≠ y ∧ hamming_distance x y = d} =
+      {w : ℕ | ∃ x ∈ C,
+        x ≠ 0 ∧ hamming_weight x = w} := by
+    ext k
+    sorry
+
+  change
+    sInf {d : ℕ | ∃ x ∈ C, ∃ y ∈ C,
+      x ≠ y ∧ hamming_distance x y = d} =
+    sInf {w : ℕ | ∃ x ∈ C,
+      x ≠ 0 ∧ hamming_weight x = w}
+
+  rw [hsets]
+
 
 
 end CodingTheory
