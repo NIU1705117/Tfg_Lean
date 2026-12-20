@@ -13,7 +13,13 @@ variable {n : ℕ}
     el máximo de los códigos generales. -/
 theorem Bq_le_Aq (d : ℕ) :
     Bq (𝔽 := 𝔽) (n := n) d ≤ Aq (𝔽 := 𝔽) (n := n) d := by
-  sorry
+  classical
+  unfold Bq Aq
+  apply Finset.sup_le
+  intro C hC
+  apply Finset.le_sup
+  exact admissibleLinearCodes_subset_admissibleCodes
+    (𝔽 := 𝔽) (n := n) d hC
 
 /-- Teorema 2.1.1: Bq(n,d) es una potencia de q. -/
 theorem Bq_is_power_of_q (d : ℕ) :

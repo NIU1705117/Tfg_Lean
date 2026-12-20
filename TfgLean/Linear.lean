@@ -36,12 +36,22 @@ def IsLinearSubcode (C₁ C₂ : Code 𝔽 n) : Prop :=
   IsSubcode C₁ C₂ ∧ IsLinearCode C₁
 
 
-
 /-- Códigos lineales con distancia mínima al menos d. -/
 noncomputable def admissibleLinearCodes (d : ℕ) : Finset (Code 𝔽 n) := by
   classical
   exact (admissibleCodes (𝔽 := 𝔽) (n := n) d).filter
     (fun C => IsLinearCode C)
+
+/-Lema auxiliar que ALC ∈ admissible codes
+Llavors, qualsevol codi considerat per Bq estaria admissible code (Aq) -/
+/-- Todo código lineal admisible también es un código admisible. -/
+lemma admissibleLinearCodes_subset_admissibleCodes (d : ℕ) :
+    admissibleLinearCodes (𝔽 := 𝔽) (n := n) d ⊆
+    admissibleCodes (𝔽 := 𝔽) (n := n) d := by
+  classical
+  exact Finset.filter_subset _ _
+  /-ALC de una d y una n, definir que es un subconjunt de AC-/
+
 
 /-- B_q(n,d): máximo tamaño de un código lineal con distancia
     mínima al menos d. -/
@@ -84,7 +94,5 @@ theorem minimum_distance_eq_minimum_weight
       x ≠ 0 ∧ hamming_weight x = w}
 
   rw [hsets]
-
-
 
 end CodingTheory
