@@ -79,13 +79,35 @@ theorem minimum_distance_eq_minimum_weight
   classical
   rcases hC with ⟨M, hM⟩
 
+  -- Conjuntos de distancias y pesos son iguales
   have hsets :
       {d : ℕ | ∃ x ∈ C, ∃ y ∈ C,
         x ≠ y ∧ hamming_distance x y = d} =
       {w : ℕ | ∃ x ∈ C,
         x ≠ 0 ∧ hamming_weight x = w} := by
+
+    -- k ∈ left ↔ k ∈ right
     ext k
-    sorry
+    simp only [Set.mem_ofPred_eq] /- convierte k ∈ {d | P d} en P k, para ver directamente las condiciones ∃ x ∈ C, ... -/
+    constructor
+
+    -- Distance → Weight
+    · rintro ⟨x, hx, y, hy, hxy, rfl⟩
+
+      -- La diferencia x - y pertenece al código y no es cero.
+      refine ⟨x - y, ?_, sub_ne_zero.mpr hxy, ?_⟩
+      · rw [hM] at hx hy ⊢
+        exact M.sub_mem hx hy
+      rw [hamming_distance_eq_weight_sub]
+
+    -- Weight → Distance
+    · rintro ⟨x, hx, hx0, rfl⟩
+
+      -- Consideramos la distancia entre x y el vector cero.
+      refine ⟨x, hx, 0, ?_, hx0, ?_⟩
+      · rw [hM] at hx ⊢
+        exact M.zero_mem
+      rw [hamming_distance_eq_weight_sub, sub_zero]
 
   change
     sInf {d : ℕ | ∃ x ∈ C, ∃ y ∈ C,
