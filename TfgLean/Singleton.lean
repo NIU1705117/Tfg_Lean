@@ -44,6 +44,8 @@ theorem Bq_is_power_of_q (d : ℕ) :
 
   -- C y M tienen el mismo cardinal.
   have hcardM : C.card = Fintype.card M := by
+    /-Toma todos los elementos de M, los convierte a Word 𝔽 n
+    y comprueba con ext x que el conjunto resultante es C usando hM.-/
     have himage :
         (Finset.univ : Finset M).image (fun x : M => (x : Word 𝔽 n)) = C := by
       ext x
@@ -68,7 +70,7 @@ theorem Bq_is_power_of_q (d : ℕ) :
       _ = Fintype.card M := by simp
 
   -- Todo espacio vectorial finito sobre 𝔽 tiene cardinal |𝔽| ^ dim.
-  refine ⟨Module.finrank 𝔽 M, ?_⟩
+  refine ⟨Module.finrank 𝔽 M, ?_⟩ /- dimensión de un espacio vectorial dim_F(M) = k-/
   rw [← hCcard]
   calc
     C.card = Fintype.card M := hcardM
