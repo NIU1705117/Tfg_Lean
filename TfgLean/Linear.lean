@@ -117,4 +117,31 @@ theorem minimum_distance_eq_minimum_weight
 
   rw [hsets]
 
+
+/-- El código {0} es lineal y admisible. -/
+lemma zero_mem_admissibleLinearCodes (d : ℕ) :
+    ({0} : Code 𝔽 n) ∈ admissibleLinearCodes (𝔽 := 𝔽) (n := n) d := by
+  classical
+  simp only [admissibleLinearCodes, admissibleCodes, allCodes,
+    Finset.mem_filter, Finset.mem_powerset]
+  refine ⟨⟨Finset.subset_univ _, ?_⟩, ?_⟩
+  · intro x hx y hy hxy
+    simp only [Finset.mem_singleton] at hx hy
+    exact absurd (hx.trans hy.symm) hxy
+  · exact ⟨⊥, fun x => by simp [Submodule.mem_bot]⟩
+
+/- Lema para Bq_is_power_of_q -/
+/-- Existe un código lineal admisible cuyo cardinal es Bq. -/
+lemma exists_admissibleLinearCode_card_eq_Bq (d : ℕ) :
+    ∃ C ∈ admissibleLinearCodes (𝔽 := 𝔽) (n := n) d,
+      C.card = Bq (𝔽 := 𝔽) (n := n) d := by
+  classical
+  unfold Bq
+  have hne : (admissibleLinearCodes (𝔽 := 𝔽) (n := n) d).Nonempty :=
+    ⟨{0}, zero_mem_admissibleLinearCodes d⟩
+  obtain ⟨C, hCS, hCmax⟩ :=
+    Finset.exists_mem_eq_sup (admissibleLinearCodes (𝔽 := 𝔽) (n := n) d) hne
+      (fun C => C.card)
+  exact ⟨C, hCS, hCmax.symm⟩
+
 end CodingTheory

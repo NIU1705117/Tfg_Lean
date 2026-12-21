@@ -21,10 +21,59 @@ theorem Bq_le_Aq (d : ℕ) :
   exact admissibleLinearCodes_subset_admissibleCodes
     (𝔽 := 𝔽) (n := n) d hC
 
+/- Tendria que venir de la definicion
+Tendria que usar que es un codigo lineal
+Que Bq es un codigo lineal → entonces, Bq es potencia de q -/
+/- Intentar separarlo en modulos -/
 /-- Teorema 2.1.1: Bq(n,d) es una potencia de q. -/
 theorem Bq_is_power_of_q (d : ℕ) :
     ∃ k : ℕ, Bq (𝔽 := 𝔽) (n := n) d = Fintype.card 𝔽 ^ k := by
-  sorry
+  classical
+
+  -- El máximo Bq se alcanza en algún código lineal admisible.
+  obtain ⟨C, hCmem, hCcard⟩ :=
+    exists_admissibleLinearCode_card_eq_Bq (𝔽 := 𝔽) (n := n) d
+
+  -- Ese código es lineal.
+  have hlin : IsLinearCode C := by
+    unfold admissibleLinearCodes at hCmem
+    exact (Finset.mem_filter.mp hCmem).2
+
+  -- Por ser lineal, C es el conjunto subyacente de un subespacio M.
+  rcases hlin with ⟨M, hM⟩
+
+  -- C y M tienen el mismo cardinal.
+  have hcardM : C.card = Fintype.card M := by
+    have himage :
+        (Finset.univ : Finset M).image (fun x : M => (x : Word 𝔽 n)) = C := by
+      ext x
+      constructor
+      · intro hx
+        rw [Finset.mem_image] at hx
+        rcases hx with ⟨y, -, rfl⟩
+        exact (hM y).mpr y.property
+      · intro hx
+        rw [Finset.mem_image]
+        exact ⟨⟨x, (hM x).mp hx⟩, Finset.mem_univ _, rfl⟩
+
+    calc
+      C.card = ((Finset.univ : Finset M).image
+          (fun x : M => (x : Word 𝔽 n))).card := by
+        rw [himage]
+      _ = (Finset.univ : Finset M).card := by
+        exact Finset.card_image_of_injective
+          (s := Finset.univ)
+          (f := fun x : M => (x : Word 𝔽 n))
+          (fun a b h => Subtype.ext h)
+      _ = Fintype.card M := by simp
+
+  -- Todo espacio vectorial finito sobre 𝔽 tiene cardinal |𝔽| ^ dim.
+  refine ⟨Module.finrank 𝔽 M, ?_⟩
+  rw [← hCcard]
+  calc
+    C.card = Fintype.card M := hcardM
+    _ = Fintype.card 𝔽 ^ Module.finrank 𝔽 M := by
+      exact (Module.card_eq_pow_finrank (K := 𝔽) (V := M))
 
 
 
