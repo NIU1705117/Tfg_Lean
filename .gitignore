@@ -1,0 +1,15 @@
+# Lean / Lake
+.lake/
+*.olean
+*.ilean
+*.trace
+*.c
+*.ir
+
+# VS Code
+.vscode/
+.history/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
